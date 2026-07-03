@@ -1,0 +1,379 @@
+HTML
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>屏東福氣教會 - 歡迎回家</title>
+    <style>
+        /* 網頁整體樣式：採用沉穩的深藍(#1a2a3a)與神聖的金色(#d4af37)搭配 */
+        body {
+            background-color: #f4f6f8;
+            font-family: 'Microsoft JhengHei', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        /* 頂部橫幅 (Header) */
+        .church-header {
+            background-color: #1a2a3a;
+            color: #ffffff;
+            text-align: center;
+            padding: 40px 20px;
+            border-bottom: 4px solid #d4af37; /* 金色邊框 */
+        }
+        .church-header h1 {
+            margin: 0;
+            font-size: 32px;
+            letter-spacing: 2px;
+            color: #fff;
+        }
+        .church-header p {
+            margin: 10px 0 0 0;
+            color: #d4af37;
+            font-size: 16px;
+            font-style: italic;
+        }
+
+        /* 主體內容區 */
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* 每日金句區塊 */
+        .verse-box {
+            background-color: #ffffff;
+            border-left: 5px solid #d4af37;
+            padding: 20px;
+            border-radius: 4px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        .verse-text {
+            font-size: 18px;
+            font-weight: bold;
+            color: #1a2a3a;
+            margin-bottom: 8px;
+        }
+        .verse-ref {
+            font-size: 14px;
+            color: #777;
+        }
+
+        /* 聚會時間表 */
+        .section-title {
+            color: #1a2a3a;
+            border-bottom: 2px solid #1a2a3a;
+            padding-bottom: 5px;
+            margin-top: 30px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+        }
+        th {
+            background-color: #1a2a3a;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        /* /* 導航群組區塊（左右分欄、並置中對齊） */
+        .nav-sections {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin: 30px auto 0 auto; /* ✨ 關鍵：auto 讓整個區塊左右置中 */
+            max-width: 100%;          /* 限制不超出外層容器 */
+            text-align: center;       /* ✨ 讓區塊內的標題與文字全部居中 */
+        }
+        .nav-card {
+            background-color: #ffffff;
+            border: 1px solid #e1e4e6;
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+        .nav-card:hover {
+            border-color: #d4af37;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .nav-card h3 {
+            margin: 0 0 10px 0;
+            color: #1a2a3a;
+        }
+        .nav-card p {
+            margin: 0;
+            font-size: 13px;
+            color: #666;
+            line-height: 1.4;
+        }
+/* 🌟 新增：小組介紹清單面板（預設隱藏） */
+        .group-panel {
+            display: none; /* 初始隱藏，點擊才打開 */
+            background-color: #ffffff;
+            border: 1px solid #d4af37;
+            border-radius: 8px;
+            padding: 25px;
+            margin-top: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        /* 頁尾 */
+        .church-footer {
+            text-align: center;
+            padding: 30px;
+            color: #888;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 頂部教會招牌 -->
+    <header class="church-header">
+        <h1>⛪ 屏東福氣教會</h1>
+        <p>願恩惠、平安從我們的父上帝並主耶穌基督歸給你們！</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- 今日金句 -->
+        <div class="verse-box">
+            <div class="verse-text">「耶和華是我的牧者，我必不致缺乏。」</div>
+            <div class="verse-ref">—— 詩篇 23:1</div>
+        </div>
+
+        <!-- 聚會時間表 -->
+        <h2 class="section-title">📅 聚會時間</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>聚會名稱</th>
+                    <th>聚會時間</th>
+                    <th>地點/方式</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>🌅 主日崇拜</td>
+                    <td>每週日 08:30 - 10:30</td>
+                    <td>主堂 / 線上直播</td>
+                </tr>
+                    <td> 🌅兒童主日學</td>
+                    <td>每週日 10:30 - 12:00</td>
+                    <td>多功能教室</td>
+                <tr>
+                    <td>🙏 週間禱告會</td>
+                    <td>每週四 19:30 - 20:30</td>
+                    <td>主堂</td>
+                </tr>
+                <tr>
+            </tbody>
+        </table>
+
+        <!-- 導航方塊 -->
+        <h2 class="section-title">🔗 常用導航</h2>
+        <div class="nav-grid">
+            <div class="nav-card" onclick="alert('最新消息功能建置中！')">
+                <h3>📢 最新消息</h3>
+                <p>查看教會最新活動通知、特別特會與報告事宜。</p>
+            </div>
+            <div class="nav-card" onclick="alert('線上週報下載功能建置中！')">
+                <h3>📖 線上週報</h3>
+                <p>下載每週主日週報、經文進度與家事報告。</p>
+            </div>
+            <div class="nav-card" onclick="alert('聯絡資訊：(02) 2345-6789')">
+                <h3>📞 聯絡與奉獻</h3>
+                <p>了解教會地址、交通指南。</p>
+            </div>
+        </div>
+
+    </div>
+<!-- 🌟 新增：兩大核心導航專區 🌟 -->
+        <div class="nav-sections">
+            
+            <!-- 左側：會友專區 -->
+            <div>
+                <h2 class="section-title">👥 會友專區</h2>
+                <div class="nav-grid">
+                    <div class="nav-card" onclick="navAlert('線上週報')">
+                        <h3>📖 線上週報</h3>
+                        <p>下載每週主日週報與報告事宜。</p>
+                    </div>
+                    <div class="nav-card" onclick="navAlert('線上奉獻')">
+                        <h3>💰 線上奉獻</h3>
+                        <p>透過線上轉帳或信用卡支持教會經費。</p>
+                    </div>
+                    <div class="nav-card" onclick="navAlert('奉獻查詢')" style="grid-column: span 2;">
+                        <h3>🔍 奉獻查詢系統</h3>
+                        <p>輸入會友編號與密碼，查詢個人年度奉獻紀錄與收據。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右側：教會介紹 -->
+            <div>
+                <h2 class="section-title">⛪ 認識教會</h2>
+                <div class="nav-grid">
+                    <div class="nav-card" onclick="openGroupPanel()">
+    <h3>🌱 小組介紹</h3>
+    <p>尋找適合您年齡與需求的生命小組。</p>
+</div>
+                    <div class="nav-card" onclick="navAlert('團隊介紹')">
+                        <h3>🤝 團隊介紹</h3>
+                        <p>認識牧師、傳道與各事工團隊同工。</p>
+                    </div>
+                    <div class="nav-card" onclick="navAlert('見證分享')" style="grid-column: span 2;">
+                        <h3>✨ 見證分享</h3>
+                        <p>數算神的恩典！閱讀與聆聽弟兄姊妹的生命見證。</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+    <!-- 🌟 新增：七大小組展示面板 🌟 -->
+        <div class="group-panel" id="group-list-panel">
+            <div class="group-header">
+                <h2>🌱 教會生命小組一覽</h2>
+                <button class="close-btn" onclick="closeGroupPanel()">✕ 關閉</button>
+            </div>
+            <div class="group-grid">
+                <div class="group-item-card">
+                    <h4>👥 慶雄小組</h4>
+                    <p>適合社會青年與家庭，一同在話語中建造生命，分享生活恩典。</p>
+                </div>
+                <div class="group-item-card">
+                    <h4>👥 尚宏小組</h4>
+                    <p>專注於職場弟兄姊妹，攜手在工作中活出基督榮耀，彼此扶持。</p>
+                </div>
+                <div class="group-item-card">
+                    <h4>👥 明月小組</h4>
+                    <p>充滿溫暖的婦女與媽媽小組，在禱告與分享中經歷神的愛與智慧。</p>
+                </div>
+                <div class="group-item-card">
+                    <h4>👥 佳純小組</h4>
+                    <p>充滿活力的學生與大專團契，用熱情奔向神，建立紮實信仰根基。</p>
+                </div>
+                <div class="group-item-card">
+                    <h4>👥 建鴻小組</h4>
+                    <p>適合中壯年與成熟會友，深入研讀神的話語，承接福音的大能與使命。</p>
+                </div>
+                <div class="group-item-card">
+                    <h4>👥 友信小組</h4>
+                    <p>慕道友與新朋友的溫馨首選，輕鬆的氛圍，共同探索信仰的真諦。</p>
+                </div>
+                <div class="group-item-card" style="grid-column: span 1;">
+                    <h4>👥 名騰小組</h4>
+                    <p>敬拜與服事同工小組，在彼此相愛中操練恩賜，竭力事奉主。</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <!-- 頁尾 -->
+    <footer class="church-footer">
+        <p>📍 教會地址：屏東縣鹽埔鄉永隆村永隆村中校路98巷12號 | 📞 電話： 劉國成傳道：0972 836 567</p>
+        <p>© 2026 屏東福氣教會. All Rights Reserved.</p>
+ </footer>
+
+    <script>
+        let isEditMode = false;
+
+        // 🌟 打開小組面板
+        function openGroupPanel() {
+            if (!isEditMode) {
+                const panel = document.getElementById('group-list-panel');
+                panel.style.display = 'block';
+                // 讓網頁自動滾動到小組清單的位置
+                panel.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // 🌟 關閉小組面板
+        function closeGroupPanel() {
+            document.getElementById('group-list-panel').style.display = 'none';
+        }
+
+        // 導航點擊提示
+        function navAlert(title) {
+            if (!isEditMode) {
+                alert(`⛪ 【${title}】功能頁面建置中！\n未來可在此處串接獨立的網頁或後台資料庫。`);
+            }
+        }
+
+        // 編輯模式切換
+        function toggleEditMode() {
+            const btn = document.getElementById('toggle-edit-btn');
+            
+            if (!isEditMode) {
+                isEditMode = true;
+                btn.textContent = "💾 儲存並修改網頁";
+                btn.style.background = "#2ecc71";
+                btn.style.color = "#fff";
+
+                convertToInput('church-name');
+                convertToInput('church-slogan');
+                convertToInput('verse-content');
+                convertToInput('verse-author');
+                convertToInput('church-footer-text');
+
+                const cells = document.querySelectorAll('.editable-td');
+                cells.forEach(cell => {
+                    const text = cell.textContent;
+                    cell.innerHTML = `<input type="text" class="edit-input" value="${text}">`;
+                });
+            } else {
+                isEditMode = false;
+                btn.textContent = "🔧 進入網頁編輯模式";
+                btn.style.background = "#d4af37";
+                btn.style.color = "#1a2a3a";
+
+                convertToText('church-name');
+                convertToText('church-slogan');
+                convertToText('verse-content');
+                convertToText('verse-author');
+                convertToText('church-footer-text');
+
+                const cells = document.querySelectorAll('.editable-td');
+                cells.forEach(cell => {
+                    const input = cell.querySelector('input');
+                    if (input) cell.textContent = input.value;
+                });
+
+                alert('🎉 修改成功！新內容已儲存並刷新。');
+            }
+        }
+
+        function convertToInput(id) {
+            const element = document.getElementById(id);
+            element.innerHTML = `<input type="text" id="${id}-input" class="edit-input" value="${element.textContent}">`;
+        }
+
+        function convertToText(id) {
+            const element = document.getElementById(id);
+            const input = document.getElementById(`${id}-input`);
+            if (input) element.textContent = input.value;
+        }
+    </script>
+
+</body>
+</html>
